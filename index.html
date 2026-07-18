@@ -1,0 +1,341 @@
+<!--
+  Odelia privacy notice. Approved for publication 2026-07-18. Served from GitHub Pages at
+  https://annathimmel.github.io/odelia-privacy/ — this exact URL is the app's build-time
+  PRIVACY_POLICY_URL constant (app/src/main/kotlin/.../ui/common/PrivacyPolicy.kt).
+
+  Source of truth for every factual claim below: CLAUDE.md "Privacy by architecture" section,
+  SRS-PER-03 / SRS-DAT-01 / SRS-DAT-02 / SRS-NF-06 / SRS-DAT-05 (D-80), PRD FR-31 (D-81 —
+  event log scoped to debug builds only; nothing described here contradicts a shipped release
+  build). Nothing here is invented.
+-->
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מדיניות הפרטיות של אודליה · Odelia Privacy Policy</title>
+<style>
+  :root {
+    color-scheme: light;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #faf7f2;
+    color: #1c1c1c;
+    font-family: -apple-system, "Segoe UI", Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 20px 64px;
+  }
+  h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.25em;
+  }
+  h2 {
+    font-size: 1.15rem;
+    margin-top: 2em;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 0.3em;
+  }
+  p, li {
+    font-size: 1rem;
+  }
+  ul {
+    padding-inline-start: 1.4em;
+  }
+  .subtitle {
+    color: #555;
+    font-size: 0.95rem;
+    margin-top: 0;
+  }
+  .callout {
+    background: #fff4e0;
+    border: 1px solid #e8c27a;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 1.2em 0;
+  }
+  a {
+    color: #0b5fa5;
+  }
+  hr.lang-break {
+    margin: 3em 0;
+    border: none;
+    border-top: 3px solid #1c1c1c;
+  }
+  section[dir="ltr"] {
+    text-align: left;
+  }
+  .contact-block {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<!-- ================= HEBREW (primary) ================= -->
+<section dir="rtl" lang="he">
+
+  <h1>מדיניות הפרטיות של אודליה</h1>
+  <p class="subtitle">
+    תאריך תחילת תוקף: 16 ביולי 2026
+  </p>
+
+  <p>
+    אודליה (Odelia, מזהה חבילה: <code>com.opengridstudio.odelia</code>) היא אפליקציית חיוג קולי
+    בעברית לנהיגה ללא שימוש בידיים, המיועדת לנהגים בישראל. מסמך זה מסביר אילו נתונים האפליקציה
+    ניגשת אליהם, אילו נתונים — אם בכלל — עוזבים את המכשיר, ומדוע.
+  </p>
+
+  <h2>העיקרון המנחה: פרטיות באמצעות ארכיטקטורה</h2>
+  <p>
+    הכינויים (aliases) שהגדרת לאנשי הקשר והגדרות האפליקציה נשמרים במכשיר בלבד ואינם עוזבים
+    אותו. אנשי הקשר עצמם נקראים מהמכשיר לצורך התאמת שמות קוליים בלבד ואינם מועלים לשום מקום.
+    תמלול הפקודה הקולית עצמו אינו נשמר לאחסון בשום שלב — לא
+    במכשיר ולא מחוצה לו (פירוט בהמשך). לאפליקציה אין שרת משלה, היא אינה אוספת נתוני טלמטריה
+    או אנליטיקס, אינה מציגה פרסומות, ואינה מבקשת את ההרשאות <code>READ_CALL_LOG</code>,
+    <code>PROCESS_OUTGOING_CALLS</code> או הרשאת מיקום. לאפליקציה אין הרשאת
+    <code>INTERNET</code> משלה, והיא אינה פותחת שקע רשת (socket) משלה.
+  </p>
+
+  <div class="callout">
+    <strong>הדבר היחיד שכן עוזב את המכשיר:</strong> לאחר זיהוי מילת ההפעלה ("היי אודליה"),
+    הפקודה המדוברת (למשל שם איש הקשר שברצונך להתקשר אליו) נמסרת למנוע זיהוי הדיבור המובנה
+    של מערכת ההפעלה Android (<code>SpeechRecognizer</code>), אשר מעביר אותה לשירותי זיהוי
+    הדיבור של Google לצורך תמלול לטקסט. הסיבה לכך היא ש-Android אינו כולל מנוע זיהוי דיבור
+    עברי הפועל לחלוטין במצב לא־מקוון (offline) — זו אינה בחירה שלנו, אלא מגבלה של מערכת ההפעלה.
+    <strong>התמלול חוזר למכשיר לאחר מכן, משמש לאיתור איש הקשר ולביצוע השיחה, ואינו נכתב לאחסון
+    בשום שלב — לא במכשיר ולא מחוצה לו.</strong> לאודליה אין שרת משלה, ולכן היא אינה מקבלת ואינה
+    שומרת את התמלול מרחוק בשום צורה.
+    <br><br>
+    לאחר שהפקודה הקולית מגיעה לשירותי הדיבור של Google, האופן שבו Google מטפלת בה ושומרת
+    אותה נתון למדיניות הפרטיות של Google ולהגדרות חשבון ה-Google של המשתמש — לא לנו. למידע
+    נוסף, ראו את <a href="https://policies.google.com/privacy">מדיניות הפרטיות של Google</a>.
+  </div>
+
+  <p>
+    זיהוי מילת ההפעלה עצמה ("היי אודליה") מתבצע <strong>כולו על המכשיר</strong>, באמצעות מנוע
+    openWakeWord הרץ על ONNX Runtime. הקלטת השמע <em>לפני</em> זיהוי מילת ההפעלה אינה עוזבת
+    את המכשיר בשום שלב, ואינה נשמרת.
+  </p>
+
+  <h2>אילו נתונים נאספים, ולמה</h2>
+  <ul>
+    <li>
+      <strong>אנשי קשר:</strong> נקראים מהמכשיר לצורך התאמת שמות קוליים בלבד. אינם מועלים
+      לשום מקום, ואינם משותפים עם צד שלישי.
+    </li>
+    <li>
+      <strong>הפקודה הקולית (לאחר מילת ההפעלה בלבד):</strong> נשלחת לשירות זיהוי הדיבור של
+      Google לצורך תמלול, כמתואר לעיל. זהו הנתון היחיד שעוזב את המכשיר, והוא אינו נשמר לאחסון
+      בשום שלב — לא לפני השליחה ולא לאחר שהתמלול חוזר למכשיר.
+    </li>
+    <li>
+      <strong>הגדרות אפליקציה:</strong> כגון כינויי אנשי קשר, מכשיר הפעלה (Bluetooth), רגישות
+      זיהוי מילת ההפעלה ומגדר הפנייה לנהג — נשמרות מקומית על המכשיר בלבד.
+    </li>
+  </ul>
+  <p>
+    בשום שלב אין הקלטת שמע הנשמרת לאחסון בגרסאות ההפצה (release) של האפליקציה.
+  </p>
+
+  <h2>שיתוף נתונים</h2>
+  <p>
+    האפליקציה אינה משתפת נתונים עם צדדים שלישיים, למעט העברת הפקודה הקולית (שלאחר מילת
+    ההפעלה) לשירות זיהוי הדיבור של Google, כמתואר לעיל — וזאת אך ורק לצורך תמלול הפקודה
+    לטקסט. אין לאודליה שרת משלה, חשבון משתמש, מנגנון התחברות, או כל שיתוף פעולה עם רשתות
+    פרסום או אנליטיקס.
+  </p>
+
+  <h2>שמירת נתונים ובקרת המשתמש</h2>
+  <ul>
+    <li>ניתן לבטל בכל עת את הרשאת המיקרופון ואת הרשאת אנשי הקשר דרך הגדרות המערכת של Android.</li>
+    <li>
+      הסרת האפליקציה מוחקת את כל הנתונים המקומיים שהאפליקציה שומרת — כינויי אנשי הקשר והגדרות
+      האפליקציה. אנשי הקשר עצמם נשארים במכשיר ללא שינוי, שכן הם מנוהלים
+      על ידי מערכת ההפעלה ולא על ידי האפליקציה.
+    </li>
+  </ul>
+
+  <h2>גילוי בולט לפני בקשת הרשאת המיקרופון</h2>
+  <p>
+    בטרם התבקשת לאשר הרשאת מיקרופון, האפליקציה מציגה מסך גילוי מפורש הכולל: (א) שהמיקרופון
+    מאזין באופן רציף כאשר האפליקציה מחוברת לרכב; (ב) שזיהוי מילת ההפעלה מתבצע כולו על המכשיר,
+    ושהשמע שלפני מילת ההפעלה אינו עוזב את המכשיר; (ג) שלאחר מילת ההפעלה, הפקודה הקולית נשלחת
+    לשירות זיהוי הדיבור של Google לצורך תמלול; ו-(ד) שאנשי קשר, תמלולים ונתוני שיחות אינם
+    נשמרים או נשלחים לשום מקום אחר.
+  </p>
+
+  <h2>קטינים</h2>
+  <p>
+    האפליקציה אינה מיועדת לשימוש על ידי קטינים, ואינה אוספת ביודעין נתונים מקטינים. מאחר
+    שהאפליקציה אינה אוספת נתונים אישיים מזוהים מלבד אנשי הקשר המקומיים במכשיר (הנחוצים
+    לתפקוד הבסיסי), אין באפליקציה מנגנון איסוף נתונים ייעודי לקטינים.
+  </p>
+
+  <h2>שינויים במדיניות זו</h2>
+  <p>
+    אם מדיניות זו תשתנה, הגרסה המעודכנת תפורסם בעמוד זה עם תאריך עדכון חדש. שינוי מהותי
+    בגבול הפרטיות המתואר כאן — למשל, שליחת שמע נוסף מעבר לפקודה שלאחר מילת ההפעלה — יחייב
+    עדכון גם של מסך הגילוי הבולט באפליקציה ושל טופס בטיחות הנתונים (Data Safety) בחנות Google Play.
+  </p>
+
+  <h2>תחולת הדין</h2>
+  <p>
+    מדיניות פרטיות זו כפופה לדין מדינת ישראל, ובכלל זה לחוק הגנת הפרטיות, תשמ"א-1981.
+  </p>
+
+  <h2>יצירת קשר</h2>
+  <div class="contact-block">
+    <p>
+      לשאלות בנוגע למדיניות פרטיות זו או לשימוש בנתונים, ניתן ליצור קשר בדוא"ל:<br>
+      <a href="mailto:open.grid.studio@gmail.com">open.grid.studio@gmail.com</a>
+    </p>
+  </div>
+
+</section>
+
+<hr class="lang-break">
+
+<!-- ================= ENGLISH (secondary) ================= -->
+<section dir="ltr" lang="en">
+
+  <h1>Odelia Privacy Policy</h1>
+  <p class="subtitle">
+    Effective date: 16 July 2026
+  </p>
+
+  <p>
+    Odelia (package: <code>com.opengridstudio.odelia</code>) is a hands-free Hebrew voice
+    dialer app for drivers in Israel. This document explains what data the app accesses,
+    what — if anything — leaves the device, and why.
+  </p>
+
+  <h2>Guiding principle: privacy by architecture</h2>
+  <p>
+    Contact aliases and app settings are stored on the device only and are never uploaded.
+    Contacts themselves are read from the device solely for voice name matching and are never
+    uploaded anywhere. The spoken command's transcript itself is never written to storage, at any
+    point — neither on the device nor off it (details below). The app runs no server of its
+    own, collects no telemetry or analytics, shows no ads, and does not request the
+    <code>READ_CALL_LOG</code>, <code>PROCESS_OUTGOING_CALLS</code>, or location permissions.
+    The app holds no <code>INTERNET</code> permission of its own and opens no network socket
+    of its own.
+  </p>
+
+  <div class="callout">
+    <strong>The one thing that does leave the device:</strong> after the wake phrase ("Hey
+    Odelia") is detected, the spoken command (for example, the contact name you want to call)
+    is handed to Android's built-in speech recognition engine
+    (<code>SpeechRecognizer</code>), which transmits it to Google's speech-recognition
+    service to convert it to text. This happens because Android does not ship a fully offline
+    Hebrew speech recognizer — it is not a choice we made freely, but a limitation of the
+    operating system. <strong>The transcript is returned to the device afterward, is used to
+    find the contact and place the call, and is never written to storage at any point — neither
+    on the device nor off it.</strong> Odelia runs no server of its own, so it never receives
+    or stores the transcript remotely in any form.
+    <br><br>
+    Once the spoken command reaches Google's speech-recognition service, how Google handles
+    and retains it is governed by Google's own privacy policy and the user's Google account
+    settings — not by us. See <a href="https://policies.google.com/privacy">Google's Privacy
+    Policy</a> for details.
+  </div>
+
+  <p>
+    Wake-phrase detection itself ("Hey Odelia") happens <strong>entirely on the device</strong>,
+    using the openWakeWord engine running on ONNX Runtime. Audio recorded <em>before</em> the
+    wake phrase is detected never leaves the device at any point, and is never stored.
+  </p>
+
+  <h2>What data is collected, and why</h2>
+  <ul>
+    <li>
+      <strong>Contacts:</strong> read from the device solely for voice name matching. Never
+      uploaded anywhere, never shared with any third party.
+    </li>
+    <li>
+      <strong>The spoken command (post-wake-phrase only):</strong> sent to Google's
+      speech-recognition service for transcription, as described above. This is the only
+      data that leaves the device, and it is never written to storage at any point — neither
+      before it is sent nor after the transcript is returned to the device.
+    </li>
+    <li>
+      <strong>App settings:</strong> such as contact aliases, the trigger (Bluetooth) device,
+      wake-word sensitivity, and how the app addresses the driver — stored locally on the
+      device only.
+    </li>
+  </ul>
+  <p>
+    No audio is ever written to storage in release builds of the app.
+  </p>
+
+  <h2>Data sharing</h2>
+  <p>
+    The app does not share data with third parties, except for transmitting the spoken
+    command (after the wake phrase only) to Google's speech-recognition service as described
+    above, solely to transcribe it to text. Odelia has no server of its own, no user account,
+    no sign-in mechanism, and no relationship with advertising or analytics networks.
+  </p>
+
+  <h2>Data retention and user controls</h2>
+  <ul>
+    <li>The microphone and contacts permissions can each be revoked at any time via Android's system settings.</li>
+    <li>
+      Uninstalling the app deletes all of the local data the app itself stores — contact
+      aliases and app settings. Your contacts themselves remain on the
+      device unchanged, since they are managed by the operating system, not by the app.
+    </li>
+  </ul>
+
+  <h2>Prominent disclosure before requesting microphone access</h2>
+  <p>
+    Before you are asked to grant microphone permission, the app shows an explicit disclosure
+    screen stating that: (a) the microphone listens continuously while the app is connected to
+    your car; (b) wake-phrase detection happens entirely on the device, and audio before the
+    wake phrase never leaves the device; (c) after the wake phrase, the spoken command is sent
+    to Google's speech-recognition service for transcription; and (d) contacts, transcripts,
+    and call data are never stored or sent anywhere else.
+  </p>
+
+  <h2>Children's data</h2>
+  <p>
+    The app is not directed at children and does not knowingly collect data from children.
+    Because the app does not collect identifiable personal data beyond the device's local
+    contacts (needed for its basic function), it has no child-specific data-collection
+    mechanism.
+  </p>
+
+  <h2>Changes to this policy</h2>
+  <p>
+    If this policy changes, the updated version will be published on this page with a new
+    revision date. A material change to the privacy boundary described here — for example,
+    sending additional audio beyond the post-wake-phrase command — will require a matching
+    update to the app's in-app disclosure screen and to the Google Play Data Safety form.
+  </p>
+
+  <h2>Governing law</h2>
+  <p>
+    This privacy policy is governed by the laws of the State of Israel, including Israel's
+    Privacy Protection Law, 5741-1981.
+  </p>
+
+  <h2>Contact</h2>
+  <div class="contact-block">
+    <p>
+      For questions about this privacy policy or how data is used, contact:<br>
+      <a href="mailto:open.grid.studio@gmail.com">open.grid.studio@gmail.com</a>
+    </p>
+  </div>
+
+</section>
+
+</main>
+</body>
+</html>
