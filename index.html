@@ -1,12 +1,12 @@
 <!--
-  Odelia privacy notice. Approved for publication 2026-07-18. Served from GitHub Pages at
+  Odelia privacy notice. Approved for publication 2026-08-20. Served from GitHub Pages at
   https://annathimmel.github.io/odelia-privacy/ — this exact URL is the app's build-time
   PRIVACY_POLICY_URL constant (app/src/main/kotlin/.../ui/common/PrivacyPolicy.kt).
 
-  Source of truth for every factual claim below: CLAUDE.md "Privacy by architecture" section,
-  SRS-PER-03 / SRS-DAT-01 / SRS-DAT-02 / SRS-NF-06 / SRS-DAT-05 (D-80), PRD FR-31 (D-81 —
-  event log scoped to debug builds only; nothing described here contradicts a shipped release
-  build). Nothing here is invented.
+  Source of truth for every factual claim below: AGENTS.md "Privacy by architecture",
+  SRS-PER-03 / SRS-DAT-01 / SRS-DAT-02 / SRS-NF-06 / SRS-DIAG-01…06, PRD FR-37,
+  and decisions D-54/D-106/D-108/D-109/D-111. The Play/privacy declarations describe
+  implemented release behavior; known requirement/implementation gaps are tracked separately.
 -->
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
@@ -14,68 +14,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>מדיניות הפרטיות של אודליה · Odelia Privacy Policy</title>
-<style>
-  :root {
-    color-scheme: light;
-  }
-  body {
-    margin: 0;
-    padding: 0;
-    background: #faf7f2;
-    color: #1c1c1c;
-    font-family: -apple-system, "Segoe UI", Arial, Helvetica, sans-serif;
-    line-height: 1.6;
-  }
-  main {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 24px 20px 64px;
-  }
-  h1 {
-    font-size: 1.5rem;
-    margin-bottom: 0.25em;
-  }
-  h2 {
-    font-size: 1.15rem;
-    margin-top: 2em;
-    border-bottom: 1px solid #ddd;
-    padding-bottom: 0.3em;
-  }
-  p, li {
-    font-size: 1rem;
-  }
-  ul {
-    padding-inline-start: 1.4em;
-  }
-  .subtitle {
-    color: #555;
-    font-size: 0.95rem;
-    margin-top: 0;
-  }
-  .callout {
-    background: #fff4e0;
-    border: 1px solid #e8c27a;
-    border-radius: 8px;
-    padding: 12px 16px;
-    margin: 1.2em 0;
-  }
-  a {
-    color: #0b5fa5;
-  }
-  hr.lang-break {
-    margin: 3em 0;
-    border: none;
-    border-top: 3px solid #1c1c1c;
-  }
-  section[dir="ltr"] {
-    text-align: left;
-  }
-  .contact-block {
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 12px 16px;
-  }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
@@ -85,39 +24,72 @@
 
   <h1>מדיניות הפרטיות של אודליה</h1>
   <p class="subtitle">
-    תאריך תחילת תוקף: 16 ביולי 2026
+    עודכן לאחרונה: 5 בדצמבר 2026
   </p>
+  <p class="legal-nav"><a href="terms.html">לתנאי השימוש של אודליה</a></p>
 
   <p>
-    אודליה (Odelia, מזהה חבילה: <code>com.opengridstudio.odelia</code>) היא אפליקציית חיוג קולי
+    אודליה (Odelia, מזהה חבילה: <code>com.opengridstudio.odelia.app</code>) היא אפליקציית חיוג קולי
     בעברית לנהיגה ללא שימוש בידיים, המיועדת לנהגים בישראל. מסמך זה מסביר אילו נתונים האפליקציה
     ניגשת אליהם, אילו נתונים — אם בכלל — עוזבים את המכשיר, ומדוע.
   </p>
 
+  <h2>מי אחראי לעיבוד המידע</h2>
+  <p>
+    מפעיל חשבון המפתח <strong>Open Grid Studio</strong>, מפתח עצמאי מישראל, הוא בעל השליטה
+    במידע שאודליה מעבדת למטרותיה, ככל שמידע כזה נמצא בשליטתו. ניתן לפנות אליו בכתובת
+    <a href="mailto:open.grid.studio@gmail.com">open.grid.studio@gmail.com</a>. מידע הנשמר
+    רק במכשיר ואינו נמסר למפתח אינו נגיש למפתח. Google וספק הדוא"ל שבחרת עשויים לפעול
+    כבעלי שליטה נפרדים ביחס לעיבוד שהם מבצעים לפי תנאיהם ומדיניותם.
+  </p>
+
   <h2>העיקרון המנחה: פרטיות באמצעות ארכיטקטורה</h2>
   <p>
-    הכינויים (aliases) שהגדרת לאנשי הקשר והגדרות האפליקציה נשמרים במכשיר בלבד ואינם עוזבים
-    אותו. אנשי הקשר עצמם נקראים מהמכשיר לצורך התאמת שמות קוליים בלבד ואינם מועלים לשום מקום.
-    תמלול הפקודה הקולית עצמו אינו נשמר לאחסון בשום שלב — לא
-    במכשיר ולא מחוצה לו (פירוט בהמשך). לאפליקציה אין שרת משלה, היא אינה אוספת נתוני טלמטריה
+    אנשי הקשר והכינויים (aliases) שהגדרת להם נשמרים במכשיר בלבד ואינם עוזבים אותו. הגדרות האפליקציה נשמרות מקומית; רק ההגדרות הלא־רגישות המפורטות בהמשך מצורפות לדיווח תקלה שהנהג שולח ביוזמתו. אנשי הקשר משמשים לצורך התאמת שמות קוליים בלבד ואינם מועלים או מועברים לשום מקום.
+    תמלול הפקודה הקולית נשמר לחלון אבחון מוגבל של כעשר דקות ולאחר מכן נמחק. במהלך חלון זה
+    הוא נשמר במכשיר, באחסון הפרטי של האפליקציה — שאפליקציות אחרות אינן יכולות לקרוא, ושאינו
+    נכלל בגיבויים או בהעברת נתונים לטלפון חדש. הוא יוצא מהמכשיר רק אם הנהג שולח ביוזמתו דיווח תקלה ובוחר להשאיר מסומנת
+    את אפשרות צירוף התמלולים (פירוט בהמשך). לאפליקציה אין שרת משלה, היא אינה אוספת נתוני טלמטריה
     או אנליטיקס, אינה מציגה פרסומות, ואינה מבקשת את ההרשאות <code>READ_CALL_LOG</code>,
     <code>PROCESS_OUTGOING_CALLS</code> או הרשאת מיקום. לאפליקציה אין הרשאת
     <code>INTERNET</code> משלה, והיא אינה פותחת שקע רשת (socket) משלה.
   </p>
 
   <div class="callout">
-    <strong>הדבר היחיד שכן עוזב את המכשיר:</strong> לאחר זיהוי מילת ההפעלה ("היי אודליה"),
+    <strong>תמלול פקודה לאחר מילת ההפעלה:</strong> לאחר זיהוי מילת ההפעלה ("היי אודליה"),
     הפקודה המדוברת (למשל שם איש הקשר שברצונך להתקשר אליו) נמסרת למנוע זיהוי הדיבור המובנה
     של מערכת ההפעלה Android (<code>SpeechRecognizer</code>), אשר מעביר אותה לשירותי זיהוי
     הדיבור של Google לצורך תמלול לטקסט. הסיבה לכך היא ש-Android אינו כולל מנוע זיהוי דיבור
     עברי הפועל לחלוטין במצב לא־מקוון (offline) — זו אינה בחירה שלנו, אלא מגבלה של מערכת ההפעלה.
-    <strong>התמלול חוזר למכשיר לאחר מכן, משמש לאיתור איש הקשר ולביצוע השיחה, ואינו נכתב לאחסון
-    בשום שלב — לא במכשיר ולא מחוצה לו.</strong> לאודליה אין שרת משלה, ולכן היא אינה מקבלת ואינה
-    שומרת את התמלול מרחוק בשום צורה.
+    <strong>התמלול חוזר למכשיר ומשמש לאיתור איש הקשר ולביצוע השיחה.</strong> הוא נשמר לחלון
+    אבחון מוגבל של כעשר דקות, כדי שתקלה שתדווח זמן קצר אחרי נסיעה עדיין תוכל להיות מאובחנת,
+    ולאחר מכן נמחק. הפעלה מחדש של הטלפון מוחקת אותו מיד. הוא נשאר באחסון הפרטי של האפליקציה
+    במכשירך, ואינו נכלל בגיבויים או בהעברת נתונים לטלפון חדש. לאודליה אין
+    שרת משלה, ולכן היא אינה מקבלת ואינה שומרת את התמלול בשרת משלה.
+    <br><br>
+    <strong>אישור סופי:</strong> לאחר הקראת יעד השיחה, אודליה עשויה לבצע ניסיונות
+    <code>SpeechRecognizer</code> חוזרים במשך עד 60 שניות כדי לשמוע אישור. בכל ניסיון כזה גם
+    שמע לא קשור מתא הנוסעים עשוי להישלח ל-Google לתמלול. אודליה עצמה אינה שומרת שמע או נתוני
+    שיחות; אנשי הקשר נשמרים במכשיר בלבד ואינם מועלים או מועברים. אין לה רשת או שרת משלה.
     <br><br>
     לאחר שהפקודה הקולית מגיעה לשירותי הדיבור של Google, האופן שבו Google מטפלת בה ושומרת
     אותה נתון למדיניות הפרטיות של Google ולהגדרות חשבון ה-Google של המשתמש — לא לנו. למידע
     נוסף, ראו את <a href="https://policies.google.com/privacy">מדיניות הפרטיות של Google</a>.
+  </div>
+
+  <div class="callout">
+    <strong>דיווח תקלה ביוזמת הנהג:</strong> במסך "דיווח על תקלה" הנהג יכול להקליד תיאור
+    ו/או להקליט הודעה קולית קצרה. האפליקציה מצרפת קובץ אבחון הכולל היסטוריית מצב, החלטות
+    ותזמונים עם מצבי המקור והיעד ומקור ההפעלה, תוצאות מחזור החיים של שירותי החזית,
+    ההתראות והכיבוי, תמונת מצב בזמן הדיווח, דגם ויצרן המכשיר, גרסת Android, גרסת האפליקציה
+    וסוג הבנייה, הגדרות לא־רגישות (רגישות מילת ההפעלה, מילת ההפעלה וזמן ההופעה על המסך), ופלט יומן מוגבל של אודליה בלבד. ברירת המחדל אינה כוללת תמלולים, שמות אנשי קשר,
+    מספרי טלפון, כתובות Bluetooth או תוכן חופשי של אובייקטים. תיבה נפרדת וגלויה —
+    המסומנת כברירת מחדל — מאפשרת לצרף גם תמלולי פקודות אחרונים; ניתן לבטל את הסימון לפני
+    השליחה. הדיווח נמסר לאפליקציית הדוא"ל שבחר הנהג ונשלח רק אם הנהג ממשיך בפעולת השליחה.
+    הקלטה קולית זמנית נשמרת במטמון האפליקציה ונמחקת מיד לאחר מסירת הדיווח לאפליקציית הדוא"ל,
+    ביטול או הקלטה מחדש. מקבל הדיווח עשוי לשמור את תוכן הדוא"ל והקבצים המצורפים לצורך טיפול
+    בתקלה למשך עד 90 ימים, או פחות אם מתקבלת בקשת מחיקה. מידע שחובה לשמור על פי דין עשוי
+    להישמר למשך התקופה הנדרשת בחוק.
   </div>
 
   <p>
@@ -129,29 +101,54 @@
   <h2>אילו נתונים נאספים, ולמה</h2>
   <ul>
     <li>
-      <strong>אנשי קשר:</strong> נקראים מהמכשיר לצורך התאמת שמות קוליים בלבד. אינם מועלים
-      לשום מקום, ואינם משותפים עם צד שלישי.
+      <strong>אנשי קשר:</strong> נשמרים במכשיר לצורך התאמת שמות קוליים בלבד. אינם מועלים או
+      מועברים לשום מקום, ואינם משותפים עם צד שלישי.
     </li>
     <li>
       <strong>הפקודה הקולית (לאחר מילת ההפעלה בלבד):</strong> נשלחת לשירות זיהוי הדיבור של
-      Google לצורך תמלול, כמתואר לעיל. זהו הנתון היחיד שעוזב את המכשיר, והוא אינו נשמר לאחסון
-      בשום שלב — לא לפני השליחה ולא לאחר שהתמלול חוזר למכשיר.
+      Google לצורך תמלול, כמתואר לעיל. באישור סופי יכולים להיות ניסיונות תמלול חוזרים עד
+      60 שניות, ולכן שמע לא קשור מתא הנוסעים עשוי להישלח. שמע שלפני מילת ההפעלה אינו נשלח.
     </li>
     <li>
       <strong>הגדרות אפליקציה:</strong> כגון כינויי אנשי קשר, מכשיר הפעלה (Bluetooth), רגישות
-      זיהוי מילת ההפעלה ומגדר הפנייה לנהג — נשמרות מקומית על המכשיר בלבד.
+      זיהוי מילת ההפעלה, זמן ההופעה על המסך ומגדר הפנייה לנהג — נשמרות מקומית על המכשיר. רק רגישות מילת ההפעלה, מילת ההפעלה וזמן ההופעה על המסך מצורפים לדיווח תקלה ביוזמת הנהג; מגדר הפנייה אינו מצורף.
+    </li>
+    <li>
+      <strong>דיווח תקלה אופציונלי:</strong> תיאור שהנהג הקליד, קובץ אבחון, תמלולים אחרונים
+      אם לא בוטל הסימון, והודעה קולית אם הוקלטה. הנתונים נמסרים לאפליקציית הדוא"ל רק בעקבות
+      פעולה מפורשת של הנהג.
     </li>
   </ul>
   <p>
-    בשום שלב אין הקלטת שמע הנשמרת לאחסון בגרסאות ההפצה (release) של האפליקציה.
+    האפליקציה אינה שומרת שמע מהאזנה פסיבית או מהפקודה הקולית. החריג היחיד הוא הודעה קולית
+    שהנהג מקליט במפורש לצורך דיווח תקלה; היא נשמרת זמנית במטמון ונמחקת כמתואר לעיל.
+  </p>
+
+  <h2>האם חובה למסור מידע</h2>
+  <p>
+    מסירת המידע ומתן ההרשאות הם מרצונך ואינם חובה חוקית. עם זאת, ללא מיקרופון וללא הסכמה
+    להעברת הפקודה שלאחר מילת ההפעלה לשירות התמלול של Google, אי אפשר להשתמש בחיוג הקולי.
+    ללא גישה לאנשי קשר ניתן לחייג רק באמצעות אמירת מספר. דיווח תקלה וכל צירוף אליו הם
+    אופציונליים; אפשר שלא לשלוח דיווח, להסיר את צירוף התמלולים ולוותר על הודעה קולית.
+    ההסכמה לעיבוד הנחוץ לחיוג הקולי נרשמת במכשיר וניתן לחזור ממנה בכל עת באמצעות ביטול
+    הרשאת המיקרופון או הפסקת השימוש באפליקציה. חזרה מהסכמה אינה משנה עיבוד שנעשה כדין קודם לכן.
   </p>
 
   <h2>שיתוף נתונים</h2>
   <p>
     האפליקציה אינה משתפת נתונים עם צדדים שלישיים, למעט העברת הפקודה הקולית (שלאחר מילת
     ההפעלה) לשירות זיהוי הדיבור של Google, כמתואר לעיל — וזאת אך ורק לצורך תמלול הפקודה
-    לטקסט. אין לאודליה שרת משלה, חשבון משתמש, מנגנון התחברות, או כל שיתוף פעולה עם רשתות
-    פרסום או אנליטיקס.
+    לטקסט. בנוסף, דיווח תקלה נמסר לאפליקציית הדוא"ל ולנמען רק לאחר פעולה מפורשת של הנהג.
+    אין לאודליה שרת משלה, חשבון משתמש, מנגנון התחברות, או כל שיתוף פעולה עם רשתות פרסום או
+    אנליטיקס.
+  </p>
+
+  <h2>עיבוד מחוץ לישראל</h2>
+  <p>
+    שירותי זיהוי הדיבור של Google, אפליקציית הדוא"ל שבחרת וספקי התשתית שלהם עשויים לעבד
+    מידע בישראל או במדינות אחרות. העיבוד אצל גורמים אלה כפוף למדיניות, לתנאים ולהגדרות
+    החשבון שלהם. אודליה אינה בוחרת את מיקום שרתי Google או את ספק הדוא"ל שלך ואינה מתחייבת
+    כי עיבוד של צד שלישי ייעשה בישראל.
   </p>
 
   <h2>שמירת נתונים ובקרת המשתמש</h2>
@@ -162,22 +159,49 @@
       האפליקציה. אנשי הקשר עצמם נשארים במכשיר ללא שינוי, שכן הם מנוהלים
       על ידי מערכת ההפעלה ולא על ידי האפליקציה.
     </li>
+    <li>
+      דיווחי תקלה שנשלחו בדוא"ל נשמרים למשך עד 90 ימים. ניתן לבקש מחיקה מוקדמת באמצעות
+      כתובת הקשר שלהלן; יש לציין מספיק
+      פרטים כדי שנוכל לזהות את הדיווח; המחיקה אינה חלה על עותקים הנשמרים כחוק או אצל ספק
+      הדוא"ל של הנהג בהתאם למדיניותו.
+    </li>
   </ul>
+
+  <h2>זכויות בנוגע למידע</h2>
+  <p>
+    בכפוף לחוק הגנת הפרטיות, ניתן לבקש לעיין במידע אישי שנמצא בשליטת המפתח ולבקש לתקנו
+    אם אינו נכון, שלם, ברור או מעודכן. ביחס לדיווחי תקלה שנשלחו, ניתן גם לבקש מחיקה מוקדמת
+    כמפורט לעיל. יש לשלוח בקשה לכתובת הקשר שלהלן ולמסור פרטים סבירים שיאפשרו לזהות את
+    הדיווח ואת המבקש; ייתכן שנבקש אימות זהות מתאים לפני מסירת מידע או מחיקתו. המפתח אינו
+    יכול לעיין, לתקן או למחוק מידע שנשאר רק במכשירך או מידע הנמצא בשליטת Google או ספק
+    הדוא"ל שלך. מידע מקומי ניתן למחיקה באמצעות הסרת האפליקציה, והרשאות ניתן לבטל בהגדרות Android.
+  </p>
+
+  <h2>אבטחת מידע</h2>
+  <p>
+    אודליה מצמצמת מידע, שומרת את נתוני האפליקציה באזור האחסון הפרטי שלה ומשתמשת במנגנוני
+    האבטחה של Android. דיווח תקלה נמסר לאפליקציית הדוא"ל רק לאחר פעולה יזומה. עם זאת, שום
+    מערכת או אמצעי העברה אינם חסינים לחלוטין, ולא ניתן להבטיח אבטחה מוחלטת של המכשיר,
+    שירותי Google, אפליקציית הדוא"ל או רשת התקשורת. מומלץ להגן על המכשיר ועל חשבון הדוא"ל
+    באמצעי נעילה ועדכוני אבטחה.
+  </p>
 
   <h2>גילוי בולט לפני בקשת הרשאת המיקרופון</h2>
   <p>
     בטרם התבקשת לאשר הרשאת מיקרופון, האפליקציה מציגה מסך גילוי מפורש הכולל: (א) שהמיקרופון
     מאזין באופן רציף כאשר האפליקציה מחוברת לרכב; (ב) שזיהוי מילת ההפעלה מתבצע כולו על המכשיר,
     ושהשמע שלפני מילת ההפעלה אינו עוזב את המכשיר; (ג) שלאחר מילת ההפעלה, הפקודה הקולית נשלחת
-    לשירות זיהוי הדיבור של Google לצורך תמלול; ו-(ד) שאנשי קשר, תמלולים ונתוני שיחות אינם
-    נשמרים או נשלחים לשום מקום אחר.
+    לשירות זיהוי הדיבור של Google לצורך תמלול, ושבאישור הסופי האפליקציה עשויה לבצע ניסיונות
+    זיהוי חוזרים במשך עד 60 שניות, שבהם גם שמע לא קשור מתא הנוסעים עשוי להישלח ל-Google.
+    מסך דיווח התקלה מציג בנפרד, בזמן השימוש
+    ובטרם השליחה, אילו נתוני אבחון וקבצים יצורפו ומאפשר להסיר את צירוף התמלולים.
   </p>
 
   <h2>קטינים</h2>
   <p>
-    האפליקציה אינה מיועדת לשימוש על ידי קטינים, ואינה אוספת ביודעין נתונים מקטינים. מאחר
-    שהאפליקציה אינה אוספת נתונים אישיים מזוהים מלבד אנשי הקשר המקומיים במכשיר (הנחוצים
-    לתפקוד הבסיסי), אין באפליקציה מנגנון איסוף נתונים ייעודי לקטינים.
+    האפליקציה מיועדת לבעלי רישיון נהיגה ואינה מכוונת לילדים. היא אינה מבקשת ביודעין מילד
+    למסור דיווח תקלה. אם נודע לך שילד מסר למפתח מידע אישי במסגרת דיווח, ניתן לפנות לכתובת
+    שלהלן בבקשת מחיקה.
   </p>
 
   <h2>שינויים במדיניות זו</h2>
@@ -205,25 +229,39 @@
 <hr class="lang-break">
 
 <!-- ================= ENGLISH (secondary) ================= -->
-<section dir="ltr" lang="en">
+<section dir="ltr" lang="en" id="english">
 
   <h1>Odelia Privacy Policy</h1>
   <p class="subtitle">
-    Effective date: 16 July 2026
+    Last updated: 5 December 2026
   </p>
+  <p class="legal-nav"><a href="terms.html#english">Odelia Terms of Use</a></p>
 
   <p>
-    Odelia (package: <code>com.opengridstudio.odelia</code>) is a hands-free Hebrew voice
+    Odelia (package: <code>com.opengridstudio.odelia.app</code>) is a hands-free Hebrew voice
     dialer app for drivers in Israel. This document explains what data the app accesses,
     what — if anything — leaves the device, and why.
   </p>
 
+  <h2>Who is responsible for processing</h2>
+  <p>
+    The operator of the <strong>Open Grid Studio</strong> developer account, an independent
+    developer in Israel, is the controller of information Odelia processes for its purposes,
+    to the extent that information is under the operator's control. Contact:
+    <a href="mailto:open.grid.studio@gmail.com">open.grid.studio@gmail.com</a>. The developer
+    cannot access information that remains solely on the device and is never submitted.
+    Google and the email provider you choose may act as separate controllers for processing
+    they perform under their own terms and policies.
+  </p>
+
   <h2>Guiding principle: privacy by architecture</h2>
   <p>
-    Contact aliases and app settings are stored on the device only and are never uploaded.
-    Contacts themselves are read from the device solely for voice name matching and are never
-    uploaded anywhere. The spoken command's transcript itself is never written to storage, at any
-    point — neither on the device nor off it (details below). The app runs no server of its
+    Contacts and contact aliases remain on the device and are never uploaded or transmitted. App settings are stored locally; only the non-sensitive settings listed below are included in a driver-initiated issue report. Contacts are used solely for voice name matching. A command transcript is kept for a limited diagnostic window of
+    about ten minutes and is then deleted. Within that window it is stored on the device, in
+    app-private storage that other apps cannot read and that is excluded from backups and from
+    transfers to a new phone. It leaves the
+    device only if the driver initiates an issue report and leaves the transcript attachment option
+    selected (details below). The app runs no server of its
     own, collects no telemetry or analytics, shows no ads, and does not request the
     <code>READ_CALL_LOG</code>, <code>PROCESS_OUTGOING_CALLS</code>, or location permissions.
     The app holds no <code>INTERNET</code> permission of its own and opens no network socket
@@ -231,21 +269,48 @@
   </p>
 
   <div class="callout">
-    <strong>The one thing that does leave the device:</strong> after the wake phrase ("Hey
+    <strong>Post-wake command transcription:</strong> after the wake phrase ("Hey
     Odelia") is detected, the spoken command (for example, the contact name you want to call)
     is handed to Android's built-in speech recognition engine
     (<code>SpeechRecognizer</code>), which transmits it to Google's speech-recognition
     service to convert it to text. This happens because Android does not ship a fully offline
     Hebrew speech recognizer — it is not a choice we made freely, but a limitation of the
-    operating system. <strong>The transcript is returned to the device afterward, is used to
-    find the contact and place the call, and is never written to storage at any point — neither
-    on the device nor off it.</strong> Odelia runs no server of its own, so it never receives
-    or stores the transcript remotely in any form.
+    operating system. <strong>The transcript is returned to the device and is used to find the
+    contact and place the call.</strong> It is kept for a bounded diagnostic window of about ten
+    minutes so that a problem you report shortly after a drive can still be diagnosed, and is then
+    deleted. Restarting the phone deletes it immediately. It stays in app-private storage on your
+    device, excluded from backups and from transfers to a new phone. Odelia runs no
+    server of its own, so it does not receive or retain the transcript on an Odelia server.
+    <br><br>
+    <strong>Final confirmation:</strong> after reading back the call target, Odelia may make
+    repeated <code>SpeechRecognizer</code> attempts for up to 60 seconds to hear confirmation.
+    In each attempt, unrelated cabin audio may be sent to Google for transcription. Odelia stores
+    contacts locally for voice matching, but does not upload or transmit contacts or call data. It
+    stores no audio and has no app networking or server of its own.
     <br><br>
     Once the spoken command reaches Google's speech-recognition service, how Google handles
     and retains it is governed by Google's own privacy policy and the user's Google account
     settings — not by us. See <a href="https://policies.google.com/privacy">Google's Privacy
     Policy</a> for details.
+  </div>
+
+  <div class="callout">
+    <strong>Driver-initiated issue reports:</strong> on the “Report an issue” screen, the driver
+    may type a description and/or record a short voice memo. The app attaches a diagnostic bundle
+    containing explicit interaction source/destination states, decisions, timing and activation source;
+    typed foreground-service, notification and shutdown outcomes; a report-time runtime snapshot;
+    device model/manufacturer, Android version, app version/build type, current app configuration
+    (wake-word sensitivity, wake phrase, and selected screen-presentation duration), and bounded Odelia-only log output. By default it contains
+    no transcripts, contact names, phone numbers, Bluetooth addresses, or arbitrary object payloads.
+    A separate visible checkbox —
+    selected by default — allows recent
+    command transcripts to be included; the driver can clear it before sending. The report is
+    handed to the driver's chosen email app and leaves the device only if the driver continues the
+    send action. A temporary voice memo is stored in app cache and deleted immediately after
+    hand-off, discard, or re-recording. The report recipient may retain the email and attachments
+    for issue resolution for up to 90 days, or less if a deletion request is
+    received. Information that must be retained by law may be kept for the legally
+    required period.
   </div>
 
   <p>
@@ -257,31 +322,61 @@
   <h2>What data is collected, and why</h2>
   <ul>
     <li>
-      <strong>Contacts:</strong> read from the device solely for voice name matching. Never
-      uploaded anywhere, never shared with any third party.
+      <strong>Contacts:</strong> stored locally solely for voice name matching. Never uploaded or
+      transmitted anywhere, never shared with any third party.
     </li>
     <li>
       <strong>The spoken command (post-wake-phrase only):</strong> sent to Google's
-      speech-recognition service for transcription, as described above. This is the only
-      data that leaves the device, and it is never written to storage at any point — neither
-      before it is sent nor after the transcript is returned to the device.
+      speech-recognition service for transcription, as described above. During final confirmation,
+      repeated transcription attempts for up to 60 seconds can send unrelated cabin audio. Audio
+      before the wake phrase is not sent.
     </li>
     <li>
       <strong>App settings:</strong> such as contact aliases, the trigger (Bluetooth) device,
-      wake-word sensitivity, and how the app addresses the driver — stored locally on the
-      device only.
+      wake-word sensitivity, wake phrase, screen-presentation duration, and how the app addresses the driver — stored locally
+      on the device only. Wake-word sensitivity, wake phrase and selected screen-presentation duration may additionally appear in an
+      optional issue report, as described below.
+    </li>
+    <li>
+      <strong>Optional issue report:</strong> a driver-entered description, diagnostic bundle,
+      recent transcripts if the checkbox remains selected, and a voice memo if one was recorded.
+      These are handed to the email app only after an explicit driver action.
     </li>
   </ul>
   <p>
-    No audio is ever written to storage in release builds of the app.
+    The app does not store passive-listening or spoken-command audio. The sole exception is a
+    voice memo the driver explicitly records for an issue report; it is stored temporarily in app
+    cache and deleted as described above.
+  </p>
+
+  <h2>Whether providing information is mandatory</h2>
+  <p>
+    Providing information and permissions is voluntary and is not required by law. However,
+    voice dialing cannot work without microphone access and consent to send the post-wake
+    command to Google's transcription service. Without contacts access, dialing remains
+    available only by speaking a number. Issue reports and every optional attachment are
+    voluntary: you may choose not to send a report, remove recent transcripts, and omit a
+    voice memo. Consent needed for voice dialing is recorded on the device and may be withdrawn
+    at any time by revoking microphone permission or discontinuing use. Withdrawal does not
+    affect processing lawfully completed beforehand.
   </p>
 
   <h2>Data sharing</h2>
   <p>
     The app does not share data with third parties, except for transmitting the spoken
     command (after the wake phrase only) to Google's speech-recognition service as described
-    above, solely to transcribe it to text. Odelia has no server of its own, no user account,
-    no sign-in mechanism, and no relationship with advertising or analytics networks.
+    above, solely to transcribe it to text. In addition, an issue report is handed to the email app
+    and its recipient only after an explicit driver action. Odelia has no server of its own, no user
+    account, no sign-in mechanism, and no relationship with advertising or analytics networks.
+  </p>
+
+  <h2>Processing outside Israel</h2>
+  <p>
+    Google's speech-recognition services, the email app you choose, and their infrastructure
+    providers may process information in Israel or other countries. Their processing is
+    governed by their own policies, terms, and account settings. Odelia does not select the
+    location of Google's servers or your email provider and does not promise that third-party
+    processing will occur in Israel.
   </p>
 
   <h2>Data retention and user controls</h2>
@@ -292,24 +387,56 @@
       aliases and app settings. Your contacts themselves remain on the
       device unchanged, since they are managed by the operating system, not by the app.
     </li>
+    <li>
+      Issue reports sent by email are retained for up to 90 days. You may request earlier deletion
+      using the contact address below. Include enough information for us to identify the report.
+      This does not cover copies that
+      must be retained by law or that the driver's email provider retains under its own policy.
+    </li>
   </ul>
+
+  <h2>Your information rights</h2>
+  <p>
+    Subject to Israel's Privacy Protection Law, you may request access to personal information
+    under the developer's control and request correction if it is inaccurate, incomplete,
+    unclear, or outdated. You may also request early deletion of a submitted issue report as
+    described above. Send the request to the contact address below and provide reasonable
+    details that let us identify the report and requester; appropriate identity verification
+    may be required before disclosure or deletion. The developer cannot access, correct, or
+    delete information that remains only on your device or is controlled by Google or your
+    email provider. Local app data can be removed by uninstalling the app, and Android
+    permissions can be revoked in system settings.
+  </p>
+
+  <h2>Information security</h2>
+  <p>
+    Odelia minimizes data, keeps app data in its private Android storage, and relies on Android
+    security controls. An issue report is handed to the email app only after an affirmative
+    action. No system or transmission method is completely secure, however, and absolute
+    security of the device, Google services, the email app, or the communications network
+    cannot be guaranteed. Keep the device and email account protected with a screen lock and
+    current security updates.
+  </p>
 
   <h2>Prominent disclosure before requesting microphone access</h2>
   <p>
     Before you are asked to grant microphone permission, the app shows an explicit disclosure
     screen stating that: (a) the microphone listens continuously while the app is connected to
     your car; (b) wake-phrase detection happens entirely on the device, and audio before the
-    wake phrase never leaves the device; (c) after the wake phrase, the spoken command is sent
-    to Google's speech-recognition service for transcription; and (d) contacts, transcripts,
-    and call data are never stored or sent anywhere else.
+    wake phrase never leaves the device; and (c) after the wake phrase, the spoken command is sent
+    to Google's speech-recognition service for transcription. It also states that final confirmation
+    can make repeated recognition attempts for up to 60 seconds, which can send unrelated cabin
+    audio to Google. The issue-report screen separately discloses, at the time of use and before
+    sending, which diagnostics and files will be attached and lets the driver remove the transcript
+    attachment.
   </p>
 
   <h2>Children's data</h2>
   <p>
-    The app is not directed at children and does not knowingly collect data from children.
-    Because the app does not collect identifiable personal data beyond the device's local
-    contacts (needed for its basic function), it has no child-specific data-collection
-    mechanism.
+    The app is intended for licensed drivers and is not directed at children. It does not
+    knowingly ask a child to submit an issue report. If you learn that a child submitted
+    personal information to the developer in a report, contact us at the address below to
+    request deletion.
   </p>
 
   <h2>Changes to this policy</h2>
