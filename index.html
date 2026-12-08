@@ -56,7 +56,8 @@
   </p>
 
   <div class="callout">
-    <strong>תמלול פקודה לאחר מילת ההפעלה:</strong> לאחר זיהוי מילת ההפעלה ("היי אודליה"),
+    <strong>תמלול פקודה לאחר מילת ההפעלה או לחיצה על כפתור קולי:</strong> לאחר זיהוי מילת ההפעלה
+    ("היי אודליה"), או לאחר לחיצה על כפתור קולי בבלוטות' (באוזניות או ברכב) כדי לקרוא לאודליה,
     הפקודה המדוברת (למשל שם איש הקשר שברצונך להתקשר אליו) נמסרת למנוע זיהוי הדיבור המובנה
     של מערכת ההפעלה Android (<code>SpeechRecognizer</code>), אשר מעביר אותה לשירותי זיהוי
     הדיבור של Google לצורך תמלול לטקסט. הסיבה לכך היא ש-Android אינו כולל מנוע זיהוי דיבור
@@ -105,9 +106,11 @@
       מועברים לשום מקום, ואינם משותפים עם צד שלישי.
     </li>
     <li>
-      <strong>הפקודה הקולית (לאחר מילת ההפעלה בלבד):</strong> נשלחת לשירות זיהוי הדיבור של
-      Google לצורך תמלול, כמתואר לעיל. באישור סופי יכולים להיות ניסיונות תמלול חוזרים עד
-      60 שניות, ולכן שמע לא קשור מתא הנוסעים עשוי להישלח. שמע שלפני מילת ההפעלה אינו נשלח.
+      <strong>הפקודה הקולית (רק לאחר מילת ההפעלה או לחיצה על כפתור קולי בבלוטות'):</strong>
+      נשלחת לשירות זיהוי הדיבור של Google לצורך תמלול, כמתואר לעיל. לאחר לחיצה על כפתור קולי,
+      הפקודה עשויה להיקלט דרך מיקרופון הבלוטות' של הרכב או של האוזניות במקום מיקרופון הטלפון.
+      באישור סופי יכולים להיות ניסיונות תמלול חוזרים עד 60 שניות, ולכן שמע לא קשור מתא הנוסעים
+      עשוי להישלח. שמע שלפני מילת ההפעלה או הלחיצה על הכפתור אינו נשלח.
     </li>
     <li>
       <strong>הגדרות אפליקציה:</strong> כגון כינויי אנשי קשר, מכשיר הפעלה (Bluetooth), רגישות
@@ -127,7 +130,7 @@
   <h2>האם חובה למסור מידע</h2>
   <p>
     מסירת המידע ומתן ההרשאות הם מרצונך ואינם חובה חוקית. עם זאת, ללא מיקרופון וללא הסכמה
-    להעברת הפקודה שלאחר מילת ההפעלה לשירות התמלול של Google, אי אפשר להשתמש בחיוג הקולי.
+    להעברת הפקודה שלאחר מילת ההפעלה או הלחיצה על כפתור קולי לשירות התמלול של Google, אי אפשר להשתמש בחיוג הקולי.
     ללא גישה לאנשי קשר ניתן לחייג רק באמצעות אמירת מספר. דיווח תקלה וכל צירוף אליו הם
     אופציונליים; אפשר שלא לשלוח דיווח, להסיר את צירוף התמלולים ולוותר על הודעה קולית.
     ההסכמה לעיבוד הנחוץ לחיוג הקולי נרשמת במכשיר וניתן לחזור ממנה בכל עת באמצעות ביטול
@@ -137,7 +140,7 @@
   <h2>שיתוף נתונים</h2>
   <p>
     האפליקציה אינה משתפת נתונים עם צדדים שלישיים, למעט העברת הפקודה הקולית (שלאחר מילת
-    ההפעלה) לשירות זיהוי הדיבור של Google, כמתואר לעיל — וזאת אך ורק לצורך תמלול הפקודה
+    ההפעלה או לחיצה על כפתור קולי בבלוטות') לשירות זיהוי הדיבור של Google, כמתואר לעיל — וזאת אך ורק לצורך תמלול הפקודה
     לטקסט. בנוסף, דיווח תקלה נמסר לאפליקציית הדוא"ל ולנמען רק לאחר פעולה מפורשת של הנהג.
     אין לאודליה שרת משלה, חשבון משתמש, מנגנון התחברות, או כל שיתוף פעולה עם רשתות פרסום או
     אנליטיקס.
@@ -190,7 +193,8 @@
   <p>
     בטרם התבקשת לאשר הרשאת מיקרופון, האפליקציה מציגה מסך גילוי מפורש הכולל: (א) שהמיקרופון
     מאזין באופן רציף כאשר האפליקציה מחוברת לרכב; (ב) שזיהוי מילת ההפעלה מתבצע כולו על המכשיר,
-    ושהשמע שלפני מילת ההפעלה אינו עוזב את המכשיר; (ג) שלאחר מילת ההפעלה, הפקודה הקולית נשלחת
+    ושהשמע שלפני מילת ההפעלה אינו עוזב את המכשיר; (ג) שלאחר מילת ההפעלה, או לאחר לחיצה על כפתור
+    קולי בבלוטות' (שעשויה להשתמש במיקרופון הרכב או האוזניות), הפקודה הקולית נשלחת
     לשירות זיהוי הדיבור של Google לצורך תמלול, ושבאישור הסופי האפליקציה עשויה לבצע ניסיונות
     זיהוי חוזרים במשך עד 60 שניות, שבהם גם שמע לא קשור מתא הנוסעים עשוי להישלח ל-Google.
     מסך דיווח התקלה מציג בנפרד, בזמן השימוש
@@ -207,7 +211,7 @@
   <h2>שינויים במדיניות זו</h2>
   <p>
     אם מדיניות זו תשתנה, הגרסה המעודכנת תפורסם בעמוד זה עם תאריך עדכון חדש. שינוי מהותי
-    בגבול הפרטיות המתואר כאן — למשל, שליחת שמע נוסף מעבר לפקודה שלאחר מילת ההפעלה — יחייב
+    בגבול הפרטיות המתואר כאן — למשל, שליחת שמע נוסף מעבר לפקודה שלאחר מילת ההפעלה או הלחיצה על כפתור קולי — יחייב
     עדכון גם של מסך הגילוי הבולט באפליקציה ושל טופס בטיחות הנתונים (Data Safety) בחנות Google Play.
   </p>
 
@@ -269,8 +273,9 @@
   </p>
 
   <div class="callout">
-    <strong>Post-wake command transcription:</strong> after the wake phrase ("Hey
-    Odelia") is detected, the spoken command (for example, the contact name you want to call)
+    <strong>Post-trigger command transcription:</strong> after the wake phrase ("Hey
+    Odelia") is detected, or after you press a Bluetooth voice button (on a headset or in the
+    car) to call Odelia, the spoken command (for example, the contact name you want to call)
     is handed to Android's built-in speech recognition engine
     (<code>SpeechRecognizer</code>), which transmits it to Google's speech-recognition
     service to convert it to text. This happens because Android does not ship a fully offline
@@ -326,10 +331,12 @@
       transmitted anywhere, never shared with any third party.
     </li>
     <li>
-      <strong>The spoken command (post-wake-phrase only):</strong> sent to Google's
-      speech-recognition service for transcription, as described above. During final confirmation,
-      repeated transcription attempts for up to 60 seconds can send unrelated cabin audio. Audio
-      before the wake phrase is not sent.
+      <strong>The spoken command (only after the wake phrase or a Bluetooth voice-button press):</strong>
+      sent to Google's speech-recognition service for transcription, as described above. After a
+      voice-button press, the command may be captured through the car's or headset's Bluetooth
+      microphone instead of the phone's. During final confirmation, repeated transcription attempts
+      for up to 60 seconds can send unrelated cabin audio. Audio before the wake phrase or button
+      press is not sent.
     </li>
     <li>
       <strong>App settings:</strong> such as contact aliases, the trigger (Bluetooth) device,
@@ -352,8 +359,8 @@
   <h2>Whether providing information is mandatory</h2>
   <p>
     Providing information and permissions is voluntary and is not required by law. However,
-    voice dialing cannot work without microphone access and consent to send the post-wake
-    command to Google's transcription service. Without contacts access, dialing remains
+    voice dialing cannot work without microphone access and consent to send the command spoken
+    after the wake phrase or a voice-button press to Google's transcription service. Without contacts access, dialing remains
     available only by speaking a number. Issue reports and every optional attachment are
     voluntary: you may choose not to send a report, remove recent transcripts, and omit a
     voice memo. Consent needed for voice dialing is recorded on the device and may be withdrawn
@@ -364,7 +371,7 @@
   <h2>Data sharing</h2>
   <p>
     The app does not share data with third parties, except for transmitting the spoken
-    command (after the wake phrase only) to Google's speech-recognition service as described
+    command (only after the wake phrase or a Bluetooth voice-button press) to Google's speech-recognition service as described
     above, solely to transcribe it to text. In addition, an issue report is handed to the email app
     and its recipient only after an explicit driver action. Odelia has no server of its own, no user
     account, no sign-in mechanism, and no relationship with advertising or analytics networks.
@@ -423,7 +430,8 @@
     Before you are asked to grant microphone permission, the app shows an explicit disclosure
     screen stating that: (a) the microphone listens continuously while the app is connected to
     your car; (b) wake-phrase detection happens entirely on the device, and audio before the
-    wake phrase never leaves the device; and (c) after the wake phrase, the spoken command is sent
+    wake phrase never leaves the device; and (c) after the wake phrase, or after a Bluetooth
+    voice-button press (which may use the car's or headset's microphone), the spoken command is sent
     to Google's speech-recognition service for transcription. It also states that final confirmation
     can make repeated recognition attempts for up to 60 seconds, which can send unrelated cabin
     audio to Google. The issue-report screen separately discloses, at the time of use and before
@@ -443,7 +451,8 @@
   <p>
     If this policy changes, the updated version will be published on this page with a new
     revision date. A material change to the privacy boundary described here — for example,
-    sending additional audio beyond the post-wake-phrase command — will require a matching
+    sending additional audio beyond the command spoken after the wake phrase or a voice-button
+    press — will require a matching
     update to the app's in-app disclosure screen and to the Google Play Data Safety form.
   </p>
 
